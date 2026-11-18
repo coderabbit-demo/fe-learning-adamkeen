@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+reviews:
+  profile: assertive
+  high_level_summary: true
+  poem: false
+  request_changes_workflow: false
+  path_filters:
+    - "!**/*.lock"
+  # LAB STEP: path instructions are added in PR #2 walkthrough (see LAB.md, Module 5)
+chat:
+  auto_reply: true

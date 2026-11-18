@@ -1,0 +1,8 @@
+{
+  "name": "cr-enablement-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test tests/" },
+  "dependencies": { "express": "^4.19.2", "better-sqlite3": "^11.0.0" }
+}
