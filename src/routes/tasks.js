@@ -2,8 +2,10 @@ import { Router } from "express";
 import { db } from "../db/index.js";
 import { requireAuth } from "../lib/auth.js";
 import { HttpError } from "../lib/errors.js";
+import comments from "./comments.js";
 const r = Router();
 r.use(requireAuth);
+r.use("/:taskId/comments", comments);
 
 r.get("/", (req, res) => {
   const rows = db.prepare("SELECT * FROM tasks WHERE user_id = ?").all(req.user.id);
