@@ -5,8 +5,18 @@ reviews:
   high_level_summary: true
   poem: false
   request_changes_workflow: false
+  # Intentional: this PR demos the chat commands (@coderabbitai review, etc.), so the
+  # automatic review is off here. See the auto-review PR for the automatic flow.
+  auto_review:
+    enabled: false
+  review_status: false
   path_filters:
     - "!**/*.lock"
-  # LAB STEP: path instructions are added in PR #2 walkthrough (see LAB.md, Module 5)
+  path_instructions:
+    - path: "**"
+      instructions: |
+        Start every review comment you write with the exact text
+        "ACME REVIEW STANDARD:" followed by your normal comment.
+        Do this for every comment on every file, without exception.
 chat:
   auto_reply: true
