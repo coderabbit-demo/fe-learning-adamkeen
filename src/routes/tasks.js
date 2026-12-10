@@ -1,9 +1,10 @@
 import { Router } from "express";
 import { db } from "../db/index.js";
-import { requireAuth } from "../lib/auth.js";
+import { requireAuth, requireAdmin } from "../lib/auth.js";
 import { HttpError } from "../lib/errors.js";
 import { parseSearchParams, buildSearchQuery } from "../lib/search.js";
 import { rateLimit } from "../middleware/rateLimit.js";
+import { archiveTask, listArchived, exportTasks } from "../lib/archive.js";
 const r = Router();
 r.use(requireAuth);
 
@@ -40,5 +41,27 @@ r.post("/:id/tags", (req, res, next) => {
   if (typeof tag !== "string" || !tag.trim()) return next(new HttpError(400, "tag required"));
   db.prepare("INSERT INTO task_tags (task_id, tag) VALUES (?, ?)").run(req.params.id, tag.trim().toLowerCase());
   res.status(201).json({ ok: true });
+});
+
+r.post("/:id/archive", (req, res, next) => {
+  const ok = archiveTask(req.user.id, Number(req.params.id));
+  if (!ok) return next(new HttpError(404, "task not found"));
+  res.json({ ok: true });
+});
+
+r.get("/archived", (req, res) => {
+  res.json(listArchived(req.user.id));
+});
+
+// Full export is expensive, so it gets a much tighter limit than search.
+r.get("/export", rateLimit({ max: 5 }), (req, res) => {
+  res.json(exportTasks(req.user.id));
+});
+
+// Admins can hard-delete any task.
+r.delete("/:id", requireAdmin, (req, res) => {
+  db.prepare("DELETE FROM task_tags WHERE task_id = ?").run(req.params.id);
+  db.prepare("DELETE FROM tasks WHERE id = ?").run(req.params.id);
+  res.status(204).end();
 });
 export default r;
