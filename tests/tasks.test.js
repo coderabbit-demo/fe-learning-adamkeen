@@ -79,6 +79,20 @@ test("GET /tasks returns a partial final page with no next page", async () => {
   });
 });
 
+test("GET /tasks reports no next page when a full page ends at the total", async () => {
+  assert.deepEqual(await getTasks("?limit=11&offset=11"), {
+    items: ownerTasks.slice(11),
+    page: { total: 22, limit: 11, offset: 11, page: 2, pages: 2, hasMore: false },
+  });
+});
+
+test("GET /tasks reports the capped limit and applies the requested offset", async () => {
+  assert.deepEqual(await getTasks("?limit=101&offset=1"), {
+    items: ownerTasks.slice(1),
+    page: { total: 22, limit: 100, offset: 1, page: 1, pages: 1, hasMore: false },
+  });
+});
+
 test("GET /tasks preserves an out-of-range offset and returns no items", async () => {
   assert.deepEqual(await getTasks("?limit=4&offset=24"), {
     items: [],

@@ -13,6 +13,11 @@ test("parsePagination accepts numeric query strings and an explicit zero offset"
   assert.deepEqual(parsePagination({ limit: "1", offset: "0" }), { limit: 1, offset: 0 });
 });
 
+test("parsePagination defaults each query value independently", () => {
+  assert.deepEqual(parsePagination({ limit: "3", offset: "invalid" }), { limit: 3, offset: 0 });
+  assert.deepEqual(parsePagination({ offset: "7" }), { limit: 20, offset: 7 });
+});
+
 test("parsePagination falls back for a zero limit and clamps negative values", () => {
   assert.deepEqual(parsePagination({ limit: "0", offset: "4" }), { limit: 20, offset: 4 });
   assert.deepEqual(parsePagination({ limit: "-5", offset: "-4" }), { limit: 1, offset: 0 });
