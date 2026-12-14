@@ -27,9 +27,9 @@ r.patch("/:id/done", (req, res, next) => {
   const id = parseId(req.params.id);
   if (id === null) return next(new HttpError(400, "invalid id"));
   const done = req.body.done === false ? 0 : 1;
-  const info = db.prepare("UPDATE tasks SET done = ? WHERE id = ?").run(done, id);
+  const info = db.prepare("UPDATE tasks SET done = ? WHERE id = ? AND user_id = ?").run(done, id, req.user.id);
   if (info.changes === 0) return next(new HttpError(404, "task not found"));
-  res.json(db.prepare("SELECT * FROM tasks WHERE id = ?").get(id));
+  res.json(db.prepare("SELECT * FROM tasks WHERE id = ? AND user_id = ?").get(id, req.user.id));
 });
 
 // Delete one of the caller's tasks
