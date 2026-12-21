@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Acme Tasks</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 520px; margin: 2rem auto; }
+    .tabs button { margin-right: .25rem; }
+    .tabs button.active { font-weight: bold; text-decoration: underline; }
+    li.done span { text-decoration: line-through; color: #888; }
+    #count { color: #555; }
+  </style>
+</head>
+<body>
+  <h1>Acme Tasks</h1>
+  <label>User
+    <select id="user"><option value="1">Alice</option><option value="2">Bob</option></select>
+  </label>
+  <div class="tabs" role="tablist">
+    <button data-filter="all" class="active">All</button>
+    <button data-filter="open">Open</button>
+    <button data-filter="done">Done</button>
+  </div>
+  <p id="count" aria-live="polite"></p>
+  <ul id="list"></ul>
+  <form id="add">
+    <input id="title" placeholder="New task" aria-label="New task" />
+    <button type="submit">Add</button>
+  </form>
+  <script src="app.js"></script>
+</body>
+</html>
