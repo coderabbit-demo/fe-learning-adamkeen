@@ -1,8 +1,10 @@
 import express from "express";
 import tasks from "./routes/tasks.js";
+import teams from "./routes/teams.js";
 import { errorHandler } from "./lib/errors.js";
 const app = express();
 app.use(express.json());
 app.use("/tasks", tasks);
+app.use("/teams", teams);
 app.use(errorHandler);
 export default app;
