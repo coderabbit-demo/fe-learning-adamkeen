@@ -22,9 +22,11 @@ r.post("/", (req, res, next) => {
 });
 
 r.patch("/:id", (req, res, next) => {
+  const { done } = req.body;
+  if (typeof done !== "boolean") return next(new HttpError(400, "done must be true or false"));
   const info = db
     .prepare("UPDATE tasks SET done = ? WHERE id = ? AND user_id = ?")
-    .run(req.body.done ? 1 : 0, Number(req.params.id), req.user.id);
+    .run(done ? 1 : 0, Number(req.params.id), req.user.id);
   if (!info.changes) return next(new HttpError(404, "task not found"));
   res.json({ ok: true });
 });

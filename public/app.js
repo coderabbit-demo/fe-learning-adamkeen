@@ -43,8 +43,8 @@ $("add").onsubmit = async (e) => {
   if (!title) return;
   const res = await fetch("/tasks", { method: "POST", headers: headers(), body: JSON.stringify({ title }) });
   const created = await res.json();
-  // Show the new task right away without waiting for a reload.
-  tasks.unshift(created);
+  // Show the new task right away, but only if it belongs in the active tab.
+  if (filter !== "done") tasks.unshift(created);
   $("title").value = "";
   render();
 };
