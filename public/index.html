@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Acme Tasks</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 520px; margin: 2rem auto; }
+    .tabs button { margin-right: .25rem; }
+    .tabs button.active { font-weight: bold; text-decoration: underline; }
+    li.done span { text-decoration: line-through; color: #888; }
+    #badge { background: #eef; border-radius: 999px; padding: 0 .6rem; font-size: .8rem; margin-left: .5rem; }
+    #empty { color: #777; font-style: italic; }
+    #count { color: #555; }
+  </style>
+</head>
+<body>
+  <h1>Acme Tasks <span id="badge" aria-label="open tasks"></span></h1>
+  <label>User
+    <select id="user"><option value="1">Alice</option><option value="2">Bob</option></select>
+  </label>
+  <div class="tabs" role="tablist">
+    <button data-filter="all" class="active">All</button>
+    <button data-filter="open">Open</button>
+    <button data-filter="done">Done</button>
+  </div>
+  <input id="search" type="search" placeholder="Search tasks" aria-label="Search tasks" />
+  <p id="count" aria-live="polite"></p>
+  <p id="empty" hidden>No tasks to show.</p>
+  <ul id="list"></ul>
+  <form id="add">
+    <input id="title" placeholder="New task" aria-label="New task" />
+    <button type="submit">Add</button>
+  </form>
+  <button id="clear">Clear completed</button>
+  <script src="app.js"></script>
+</body>
+</html>
