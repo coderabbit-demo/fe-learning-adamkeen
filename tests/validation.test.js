@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert";
-import { parseId, parseTitle, parseTag, parseTagList, TITLE_MAX } from "../src/lib/validation.js";
+import { parseId, parseTitle, parseTag, parseTagList, parseDone, TITLE_MAX } from "../src/lib/validation.js";
 
 const status = (fn) => { try { fn(); } catch (e) { return e.status; } };
 
@@ -26,4 +26,10 @@ test("parseTagList de-duplicates and caps the list", () => {
   assert.deepEqual(parseTagList(["A", "a", "b"]), ["a", "b"]);
   assert.equal(status(() => parseTagList("a")), 400);
   assert.equal(status(() => parseTagList(Array.from({ length: 11 }, (_, i) => `t${i}`))), 400);
+});
+
+test("parseDone accepts only real booleans", () => {
+  assert.equal(parseDone(true), true);
+  assert.equal(parseDone(false), false);
+  for (const bad of ["false", "true", 0, 1, null, undefined]) assert.equal(status(() => parseDone(bad)), 400, String(bad));
 });

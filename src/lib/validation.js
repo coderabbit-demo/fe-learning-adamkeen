@@ -38,3 +38,9 @@ export function parseTagList(values) {
   if (tags.length > TAGS_PER_TASK_MAX) throw new HttpError(400, `at most ${TAGS_PER_TASK_MAX} tags per task`);
   return tags;
 }
+
+/** Validates the `done` flag on a task update: it must be a real boolean. */
+export function parseDone(value) {
+  if (typeof value !== "boolean") throw new HttpError(400, "done must be a boolean");
+  return value;
+}

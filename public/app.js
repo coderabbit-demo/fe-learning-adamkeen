@@ -32,6 +32,7 @@ function render() {
     li.append(box, label);
     $("list").append(li);
   }
+  $("empty").hidden = tasks.length > 0;
   const open = tasks.filter((t) => !t.done).length;
   $("count").textContent = `${open} open of ${tasks.length} shown`;
   $("badge").textContent = `${openTotal} open`;
@@ -40,6 +41,7 @@ function render() {
 async function toggle(task, done) {
   await fetch(`/tasks/${task.id}`, { method: "PATCH", headers: headers(), body: JSON.stringify({ done }) });
   task.done = done ? 1 : 0;
+  openTotal += done ? -1 : 1;
   // Drop it from the list if it no longer matches the active filter.
   if (filter === "open" && done) tasks = tasks.filter((t) => t.id !== task.id);
   if (filter === "done" && !done) tasks = tasks.filter((t) => t.id !== task.id);
@@ -52,8 +54,10 @@ $("add").onsubmit = async (e) => {
   if (!title) return;
   const res = await fetch("/tasks", { method: "POST", headers: headers(), body: JSON.stringify({ title }) });
   const created = await res.json();
-  // Show the new task right away without waiting for a reload.
-  tasks.unshift(created);
+  openTotal += 1;
+  // Show the new task right away, but only if it belongs in the active tab and search.
+  const matchesSearch = !query || created.title.toLowerCase().includes(query.toLowerCase());
+  if (filter !== "done" && matchesSearch) tasks.unshift(created);
   $("title").value = "";
   render();
 };
