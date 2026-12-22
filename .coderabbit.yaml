@@ -3,14 +3,10 @@ language: en-US
 reviews:
   profile: assertive
   high_level_summary: true
-  review_details: true
   poem: false
   request_changes_workflow: false
   path_filters:
     - "!**/*.lock"
-knowledge_base:
-  linked_repositories:
-    - repository: "coderabbit-demo/fe-learning-tasks-client"
-      instructions: "JavaScript client for this API. Check it still matches response shapes and routes."
+  # LAB STEP: path instructions are added in PR #2 walkthrough (see LAB.md, Module 5)
 chat:
   auto_reply: true
